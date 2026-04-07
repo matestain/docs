@@ -1,0 +1,16 @@
+# Static site generators (if ever adopted)
+_site/
+.jekyll-cache/
+site/
+public/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
