@@ -14,3 +14,7 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
+
+# envs and secrets
+.env
+*.env
