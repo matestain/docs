@@ -1,136 +1,136 @@
-# Stack de Software — Homelab + MATESTAIN
-> Documento vivo. Refleja decisiones tomadas al 2026-05-23. Actualizar cuando cambien decisiones arquitectónicas.
+# Software Stack — Homelab + MATESTAIN
+> Living document. Reflects decisions made as of 2026-05-23. Update when architectural decisions change.
 
 ---
 
-## 1. Sistema base
+## 1. Base system
 
-| Componente | Tecnología | Notas |
+| Component | Technology | Notes |
 |---|---|---|
-| OS del server | TrueNAS Scale (última estable) | All-in-one: NAS + hypervisor + apps |
-| Virtualización | KVM (integrado en TrueNAS Scale) | Para VMs con HAOS y staging |
-| Contenedores | Docker nativo (TrueNAS Apps) | Para el resto de servicios |
-| Imágenes preferidas | `linuxserver/*` o imagen oficial | Mantenimiento activo |
-| Guest OS (VMs) | Ubuntu LTS o Debian stable | Estudiar alternativas para mejorar mantenimiento/rendimiento |
+| Server OS | TrueNAS Scale (latest stable) | All-in-one: NAS + hypervisor + apps |
+| Virtualization | KVM (built into TrueNAS Scale) | For VMs running HAOS and staging |
+| Containers | Native Docker (TrueNAS Apps) | For the rest of the services |
+| Preferred images | `linuxserver/*` or official image | Actively maintained |
+| Guest OS (VMs) | Ubuntu LTS or Debian stable | Evaluate alternatives to improve maintainability/performance |
 
 ---
 
-## 2. Homelab — Servicios
+## 2. Homelab — Services
 
-### 2.1 Core / Infraestructura
+### 2.1 Core / Infrastructure
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Tailscale | `tailscale/tailscale` | VPN zero-config, acceso remoto sin port-forwarding |
-| Traefik | `traefik` | Reverse proxy interno |
-| Vaultwarden | `vaultwarden/server` | Gestor de contraseñas self-hosted (compatible Bitwarden) |
-| Uptime Kuma | `louislam/uptime-kuma` | Monitoreo HTTP de servicios |
-| Beszel | `henrygd/beszel` | Monitoreo de recursos del servidor |
+| Tailscale | `tailscale/tailscale` | Zero-config VPN, remote access without port-forwarding |
+| Traefik | `traefik` | Internal reverse proxy |
+| Vaultwarden | `vaultwarden/server` | Self-hosted password manager (Bitwarden-compatible) |
+| Uptime Kuma | `louislam/uptime-kuma` | HTTP service monitoring |
+| Beszel | `henrygd/beszel` | Server resource monitoring |
 
-### 2.2 Domótica
+### 2.2 Home automation
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Home Assistant OS | VM KVM (HAOS oficial) | Core de domótica, automatizaciones, HomeKit Bridge |
-| Zigbee2MQTT | `koenkk/zigbee2mqtt` | Stack Zigbee via dongle Sonoff CC2652P |
-| Mosquitto | `eclipse-mosquitto` | Broker MQTT para Zigbee2MQTT y otros |
+| Home Assistant OS | KVM VM (official HAOS) | Home automation core, automations, HomeKit Bridge |
+| Zigbee2MQTT | `koenkk/zigbee2mqtt` | Zigbee stack via Sonoff CC2652P dongle |
+| Mosquitto | `eclipse-mosquitto` | MQTT broker for Zigbee2MQTT and others |
 
-### 2.3 Seguridad física / Cámaras
+### 2.3 Physical security / Cameras
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Frigate | `blakeblackshear/frigate` | NVR con detección IA, integrado a HA |
+| Frigate | `blakeblackshear/frigate` | AI-detection NVR, integrated with HA |
 
-> **Nota:** Frigate corre en CPU-only en Fase 1 (4 cámaras activas). GPU se agrega cuando se escale a 8+ cámaras o se incorpore Ollama.
+> **Note:** Frigate runs CPU-only in Phase 1 (4 active cameras). GPU is added when scaling to 8+ cameras or when Ollama is added.
 
-### 2.4 Productividad familiar
+### 2.4 Family productivity
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Immich | `ghcr.io/immich-app/immich` | Galería de fotos familiar, reemplazo parcial iCloud |
-| Nextcloud | `linuxserver/nextcloud` | Sync de archivos cross-platform |
-| Jellyfin | `linuxserver/jellyfin` | Streaming de media familiar |
+| Immich | `ghcr.io/immich-app/immich` | Family photo gallery, partial iCloud replacement |
+| Nextcloud | `linuxserver/nextcloud` | Cross-platform file sync |
+| Jellyfin | `linuxserver/jellyfin` | Family media streaming |
 
 ### 2.5 Backup
 
-| Componente | Tecnología | Propósito |
+| Component | Technology | Purpose |
 |---|---|---|
-| Capa 1 — Snapshots continuos | ZFS nativo (TrueNAS) | Snapshot cada 15 min, replicación a disco externo |
-| Capa 2 — Snapshot diario | ZFS send/receive | Rotación 7d / 4w / 12m, disco físico offsite |
-| Capa 3 — Cloud criticals | `restic` o `rclone` + Backblaze B2 / Wasabi | ~50 GB, encriptación cliente-side, ~USD 5-10/mes |
+| Layer 1 — Continuous snapshots | Native ZFS (TrueNAS) | Snapshot every 15 min, replication to external disk |
+| Layer 2 — Daily snapshot | ZFS send/receive | 7d / 4w / 12m rotation, offsite physical disk |
+| Layer 3 — Cloud criticals | `restic` or `rclone` + Backblaze B2 / Wasabi | ~50 GB, client-side encryption, ~USD 5-10/month |
 
 ---
 
-## 3. MATESTAIN Startup — Servicios
+## 3. MATESTAIN Startup — Services
 
-### 3.1 Desarrollo
+### 3.1 Development
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Gitea | `gitea/gitea` | Git interno, espejo opcional de GitHub |
-| Forgejo Actions Runner | `forgejo/runner` | CI local (opcional, puede diferirse) |
+| Gitea | `gitea/gitea` | Internal git, optional GitHub mirror |
+| Forgejo Actions Runner | `forgejo/runner` | Local CI (optional, can be deferred) |
 
-### 3.2 Ambientes
+### 3.2 Environments
 
-| Ambiente | Tecnología | Propósito |
+| Environment | Technology | Purpose |
 |---|---|---|
-| Staging `plantwise` | VM KVM (Ubuntu LTS) | PostgreSQL + app en staging, aislada en MATESTAIN-DMZ |
-| Sandbox dev (x2) | Containers o VMs según necesidad | Entornos desechables para desarrollo / pruebas |
+| `plantwise` staging | KVM VM (Ubuntu LTS) | PostgreSQL + app in staging, isolated in MATESTAIN-DMZ |
+| Dev sandbox (x2) | Containers or VMs as needed | Disposable environments for development / testing |
 
-### 3.3 Acceso de devs
+### 3.3 Dev access
 
-| Componente | Tecnología | Notas |
+| Component | Technology | Notes |
 |---|---|---|
-| VPN devs | Tailscale con ACLs por VLAN | Devs ven solo `MATESTAIN-LAN` y `MATESTAIN-DMZ` |
-| DNS interno | UCG-Ultra (`home.matestain.lan`) | Resolución de nombres interna |
+| Dev VPN | Tailscale with per-VLAN ACLs | Devs only see `MATESTAIN-LAN` and `MATESTAIN-DMZ` |
+| Internal DNS | UCG-Ultra (`home.matestain.lan`) | Internal name resolution |
 
 ---
 
-## 4. Stack IA / Jarvis (Fase 4)
+## 4. AI / Jarvis Stack (Phase 4)
 
-> Diferido. No es requisito para Fase 1. Se activa cuando el server tenga GPU instalada.
+> Deferred. Not required for Phase 1. Activates once the server has a GPU installed.
 
-### 4.1 Infraestructura IA
+### 4.1 AI Infrastructure
 
-| Servicio | Imagen / Stack | Propósito |
+| Service | Image / Stack | Purpose |
 |---|---|---|
-| Ollama | `ollama/ollama` | Servidor de LLMs locales (Llama 3.x, Qwen, etc.) |
-| OpenWebUI | `ghcr.io/open-webui/open-webui` | Frontend web para Ollama |
-| Qdrant | `qdrant/qdrant` | Vector DB para embeddings (Jarvis Files) |
+| Ollama | `ollama/ollama` | Local LLM server (Llama 3.x, Qwen, etc.) |
+| OpenWebUI | `ghcr.io/open-webui/open-webui` | Web frontend for Ollama |
+| Qdrant | `qdrant/qdrant` | Vector DB for embeddings (Jarvis Files) |
 
-### 4.2 Agentes
+### 4.2 Agents
 
-| Componente | Stack | Propósito |
+| Component | Stack | Purpose |
 |---|---|---|
-| Jarvis Agent | Python worker en TrueNAS | Monitoreo de logs, alertas Telegram, acciones automáticas |
-| Jarvis Files | Python + Qdrant + Tesseract/Docling | Curador de archivos, OCR, search semántico |
-| Asistente de voz | HA Voice Assistant + Whisper local + Ollama | STT local, comandos simples; fallback a Claude API |
+| Jarvis Agent | Python worker on TrueNAS | Log monitoring, Telegram alerts, automated actions |
+| Jarvis Files | Python + Qdrant + Tesseract/Docling | File curation, OCR, semantic search |
+| Voice assistant | HA Voice Assistant + local Whisper + Ollama | Local STT, simple commands; fallback to Claude API |
 
-### 4.3 Integración Claude / MCP
+### 4.3 Claude / MCP Integration
 
-| MCP Server | Origen | Expone |
+| MCP Server | Origin | Exposes |
 |---|---|---|
-| Home Assistant MCP | Oficial | Estados, servicios, histórico de HA |
-| TrueNAS MCP | Community / custom | Pools, datasets, apps, replicación |
-| Filesystem MCP | Standard | Gestión de archivos en datasets |
-| PostgreSQL MCP | Standard | Queries y diagnóstico sobre staging |
+| Home Assistant MCP | Official | HA states, services, history |
+| TrueNAS MCP | Community / custom | Pools, datasets, apps, replication |
+| Filesystem MCP | Standard | File management on datasets |
+| PostgreSQL MCP | Standard | Queries and diagnostics on staging |
 
-> Todos los MCP servers corren detrás de Tailscale. Credenciales en Vaultwarden.
+> All MCP servers run behind Tailscale. Credentials in Vaultwarden.
 
 ---
 
-## 5. Lo que NO corre en este server
+## 5. What does NOT run on this server
 
-| Item | Razón |
+| Item | Reason |
 |---|---|
-| Sistema de detección de incendios | Hardware dedicado homologado. HA solo recibe notificación read-only |
-| Servicios públicos via port-forwarding | Tailscale resuelve todo. Cero exposición de IP |
-| Backup masivo a cloud en emergencia | Físicamente imposible. Sustituido por "modo película" quirúrgico |
+| Fire detection system | Dedicated certified hardware. HA only receives read-only notifications |
+| Public services via port-forwarding | Tailscale handles all of it. Zero IP exposure |
+| Mass cloud backup in an emergency | Physically impossible. Replaced by a surgical "movie mode" |
 
 ---
 
 ## 6. Changelog
 
-| Fecha | Cambio | Por |
+| Date | Change | By |
 |---|---|---|
-| 2026-05-23 | Documento inicial | Lucas + Claude |
+| 2026-05-23 | Initial document | Lucas + Claude |

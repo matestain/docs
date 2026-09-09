@@ -18,6 +18,7 @@ Public cross-product documentation. This is where documentation lives that spans
 - No `package.json`, no `mkdocs.yml`, no static site generator configs unless explicitly decided.
 - Every document is a `.md` file. Nothing else belongs here.
 - Use standard CommonMark. Avoid non-portable Markdown extensions.
+- **Exception:** a same-named `.jsx` companion visualization is permitted for a `.md` file (e.g. `empresa-roadmap.md` / `empresa-roadmap.jsx`) — it renders the same data interactively and must be kept in sync with its source document. No other executable code belongs here.
 
 ## Writing Standards
 

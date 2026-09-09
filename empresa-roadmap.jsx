@@ -3,103 +3,103 @@ import { useState } from "react";
 const pillars = [
   {
     id: "identidad",
-    label: "01 — IDENTIDAD",
-    subtitle: "Quién sos",
+    label: "01 — IDENTITY",
+    subtitle: "Who you are",
     color: "#C8A96E",
     status: "solid",
-    statusLabel: "Sólido",
-    description: "La razón de existir de la empresa. Todo lo demás se ancla acá.",
+    statusLabel: "Solid",
+    description: "The company's reason for existing. Everything else anchors here.",
     items: [
-      { name: "Misión / Visión / Valores", status: "done" },
-      { name: "Propuesta de valor (ingeniería + SaaS)", status: "done" },
-      { name: "Posicionamiento de mercado", status: "partial" },
-      { name: "Nombre, marca visual, tono de comunicación", status: "partial" },
-      { name: "Documento fundacional (company.md)", status: "todo" },
+      { name: "Mission / Vision / Values", status: "done" },
+      { name: "Value proposition (engineering + SaaS)", status: "done" },
+      { name: "Market positioning", status: "partial" },
+      { name: "Name, visual brand, communication tone", status: "partial" },
+      { name: "Foundational document (company.md)", status: "todo" },
     ],
   },
   {
     id: "operaciones",
-    label: "02 — OPERACIONES",
-    subtitle: "Cómo trabajás",
+    label: "02 — OPERATIONS",
+    subtitle: "How you work",
     color: "#6E9EC8",
     status: "partial",
-    statusLabel: "Parcial",
-    description: "Los procesos que hacen funcionar la empresa día a día, sin depender de tu memoria.",
+    statusLabel: "Partial",
+    description: "The processes that run the company day to day, without depending on your memory.",
     items: [
-      { name: "Flujo de onboarding de proyectos", status: "partial" },
-      { name: "40 templates de proyecto", status: "wip" },
-      { name: "Estándares técnicos y de código", status: "done" },
-      { name: "Manejo de versiones y repos (Git)", status: "done" },
-      { name: "Flujo de QA y entrega", status: "todo" },
-      { name: "Gestión de tiempo y prioridades (SoloDev)", status: "todo" },
+      { name: "Project onboarding workflow", status: "partial" },
+      { name: "29 project templates", status: "wip" },
+      { name: "Technical and coding standards", status: "done" },
+      { name: "Version control and repo management (Git)", status: "done" },
+      { name: "QA and delivery workflow", status: "todo" },
+      { name: "Time and priority management (SoloDev)", status: "todo" },
     ],
   },
   {
     id: "comercial",
-    label: "03 — COMERCIAL",
-    subtitle: "Cómo vendés",
+    label: "03 — COMMERCIAL",
+    subtitle: "How you sell",
     color: "#C86E6E",
     status: "weak",
-    statusLabel: "Flaco",
-    description: "El motor de ingresos. Sin esto sólido, la empresa técnicamente perfecta no escala.",
+    statusLabel: "Thin",
+    description: "The revenue engine. Without this being solid, a technically perfect company doesn't scale.",
     items: [
-      { name: "Pricing estructura y lógica", status: "partial" },
-      { name: "Modelo de cotización automatizable", status: "todo" },
-      { name: "Pipeline de leads y seguimiento", status: "todo" },
-      { name: "Propuesta comercial template", status: "todo" },
-      { name: "Condiciones de contratación base", status: "todo" },
-      { name: "Estrategia de adquisición (cómo encontrás clientes)", status: "todo" },
+      { name: "Pricing structure and logic", status: "partial" },
+      { name: "Automatable quoting model", status: "todo" },
+      { name: "Lead pipeline and follow-up", status: "todo" },
+      { name: "Commercial proposal template", status: "done" },
+      { name: "Base contracting terms", status: "todo" },
+      { name: "Acquisition strategy (how you find clients)", status: "todo" },
     ],
   },
   {
     id: "legal-admin",
     label: "04 — LEGAL & ADMIN",
-    subtitle: "Cómo te protegés",
+    subtitle: "How you protect yourself",
     color: "#8EC86E",
     status: "weak",
-    statusLabel: "Flaco",
-    description: "El esqueleto legal y financiero. Aburrido pero crítico para escalar sin problemas.",
+    statusLabel: "Thin",
+    description: "The legal and financial skeleton. Boring but critical to scale without issues.",
     items: [
-      { name: "Estructura legal (persona física / jurídica)", status: "todo" },
-      { name: "Contratos base con clientes", status: "todo" },
-      { name: "NDA y acuerdos de confidencialidad", status: "todo" },
-      { name: "Propiedad intelectual del SaaS", status: "todo" },
-      { name: "Facturación y finanzas básicas", status: "todo" },
-      { name: "Logística de cobro (local e internacional)", status: "todo" },
+      { name: "Legal structure (individual / entity)", status: "todo" },
+      { name: "Base client contracts", status: "todo" },
+      { name: "NDA and confidentiality agreements", status: "partial" },
+      { name: "SaaS intellectual property", status: "todo" },
+      { name: "Basic invoicing and finances", status: "todo" },
+      { name: "Payment logistics (domestic and international)", status: "todo" },
     ],
   },
   {
     id: "producto",
-    label: "05 — PRODUCTO / SAAS",
-    subtitle: "Lo que construís",
+    label: "05 — PRODUCT / SAAS",
+    subtitle: "What you build",
     color: "#9E6EC8",
     status: "wip",
-    statusLabel: "En desarrollo",
-    description: "El SaaS industrial como producto independiente. Necesita su propio ciclo de vida.",
+    statusLabel: "In development",
+    description: "Industrial SaaS as an independent product. Needs its own lifecycle.",
     items: [
-      { name: "Concepto y stack definidos", status: "done" },
-      { name: "Roadmap de producto v1.0", status: "partial" },
-      { name: "Documentación técnica interna", status: "partial" },
-      { name: "Modelo de pricing SaaS", status: "todo" },
-      { name: "Estrategia go-to-market", status: "todo" },
-      { name: "Soporte y SLA definidos", status: "todo" },
+      { name: "Concept and stack defined", status: "done" },
+      { name: "v1.0 product roadmap", status: "partial" },
+      { name: "Internal technical documentation", status: "partial" },
+      { name: "SaaS pricing model", status: "todo" },
+      { name: "Go-to-market strategy", status: "todo" },
+      { name: "Support and SLA defined", status: "todo" },
     ],
   },
   {
     id: "jarvis",
     label: "06 — JARVIS",
-    subtitle: "La empresa automatizada",
+    subtitle: "The automated company",
     color: "#C8C86E",
     status: "future",
-    statusLabel: "Futuro",
-    description: "El servidor que automatiza todo lo mundano. Solo puede construirse sobre bases sólidas.",
+    statusLabel: "Future",
+    description: "The server that automates everything mundane. Can only be built on solid foundations.",
     items: [
-      { name: "Arquitectura del servidor Jarvis", status: "todo" },
-      { name: "Módulo: repos y archivos", status: "todo" },
-      { name: "Módulo: cotizaciones", status: "todo" },
-      { name: "Módulo: logística y finanzas", status: "todo" },
-      { name: "Módulo: aspectos legales", status: "todo" },
-      { name: "Integración con contexto empresarial (markdowns)", status: "todo" },
+      { name: "Jarvis server architecture", status: "todo" },
+      { name: "Module: repos and files", status: "todo" },
+      { name: "Module: quoting", status: "todo" },
+      { name: "Module: logistics and finance", status: "todo" },
+      { name: "Module: legal aspects", status: "todo" },
+      { name: "Integration with company context (markdowns)", status: "todo" },
     ],
   },
 ];
@@ -107,35 +107,35 @@ const pillars = [
 const phases = [
   {
     num: "I",
-    name: "BASES ADMINISTRATIVAS",
-    timeframe: "Ahora → próximas semanas",
+    name: "ADMINISTRATIVE FOUNDATIONS",
+    timeframe: "Now → next few weeks",
     color: "#C86E6E",
     pillars: ["identidad", "comercial", "legal-admin"],
-    description: "Cerrar los huecos del lado empresa. Sin esto, crecer crea deuda.",
+    description: "Close the company-side gaps. Without this, growth creates debt.",
   },
   {
     num: "II",
-    name: "OPERACIONES COMPLETAS",
-    timeframe: "Paralelo / siguiente",
+    name: "COMPLETE OPERATIONS",
+    timeframe: "Parallel / next",
     color: "#6E9EC8",
     pillars: ["operaciones", "producto"],
-    description: "Terminar templates, afinar el SaaS. La maquinaria productiva.",
+    description: "Finish templates, refine the SaaS. The production machinery.",
   },
   {
     num: "III",
     name: "JARVIS MVP",
-    timeframe: "Cuando I y II estén sólidos",
+    timeframe: "Once I and II are solid",
     color: "#C8C86E",
     pillars: ["jarvis"],
-    description: "Automatizar lo que ya funciona manualmente. Nunca antes.",
+    description: "Automate what already works manually. Never before that.",
   },
 ];
 
 const statusConfig = {
-  done: { label: "Listo", color: "#6EC88E", dot: "●" },
-  partial: { label: "Parcial", color: "#C8A96E", dot: "◐" },
-  wip: { label: "En progreso", color: "#6E9EC8", dot: "◌" },
-  todo: { label: "Pendiente", color: "#555", dot: "○" },
+  done: { label: "Done", color: "#6EC88E", dot: "●" },
+  partial: { label: "Partial", color: "#C8A96E", dot: "◐" },
+  wip: { label: "In progress", color: "#6E9EC8", dot: "◌" },
+  todo: { label: "Pending", color: "#555", dot: "○" },
 };
 
 export default function App() {
@@ -160,10 +160,10 @@ export default function App() {
       }}>
         <div>
           <div style={{ fontSize: "10px", letterSpacing: "4px", color: "#555", marginBottom: "6px" }}>
-            EMPRESA — MAPA ESTRUCTURAL
+            COMPANY — STRUCTURAL MAP
           </div>
           <div style={{ fontSize: "22px", letterSpacing: "1px", color: "#E8E0D0" }}>
-            INGENIERÍA & SAAS INDUSTRIAL
+            INDUSTRIAL ENGINEERING & SAAS
           </div>
         </div>
         <div style={{ display: "flex", gap: "8px" }}>
@@ -182,7 +182,7 @@ export default function App() {
                 textTransform: "uppercase",
               }}
             >
-              {tab === "pillars" ? "PILARES" : "FASES"}
+              {tab === "pillars" ? "PILLARS" : "PHASES"}
             </button>
           ))}
         </div>
@@ -247,7 +247,7 @@ export default function App() {
               </div>
 
               <div style={{ fontSize: "9px", letterSpacing: "3px", color: "#444", marginBottom: "16px" }}>
-                ÍTEMS
+                ITEMS
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                 {selected.items.map((item, i) => {
@@ -281,7 +281,7 @@ export default function App() {
               {/* Progress bar */}
               <div style={{ marginTop: "28px" }}>
                 <div style={{ fontSize: "9px", letterSpacing: "3px", color: "#444", marginBottom: "10px" }}>
-                  COMPLETITUD
+                  COMPLETENESS
                 </div>
                 <ProgressBar items={selected.items} color={selected.color} />
               </div>
@@ -294,7 +294,7 @@ export default function App() {
         <div style={{ padding: "32px 40px", overflowY: "auto", height: "calc(100vh - 89px)" }}>
           <div style={{ maxWidth: "720px" }}>
             <div style={{ fontSize: "9px", letterSpacing: "4px", color: "#444", marginBottom: "24px" }}>
-              CAMINO A SEGUIR — SECUENCIA RECOMENDADA
+              THE PATH FORWARD — RECOMMENDED SEQUENCE
             </div>
 
             {phases.map((phase, i) => (
@@ -365,13 +365,13 @@ export default function App() {
               background: "#0A0A0A",
             }}>
               <div style={{ fontSize: "9px", letterSpacing: "3px", color: "#555", marginBottom: "10px" }}>
-                PRINCIPIO GUÍA
+                GUIDING PRINCIPLE
               </div>
               <div style={{ fontSize: "12px", color: "#777", lineHeight: "1.8" }}>
-                Jarvis solo puede automatizar lo que ya existe como proceso documentado.
-                Cada template, cada flujo de cotización, cada cláusula legal que definas hoy
-                es un módulo que Jarvis va a ejecutar mañana. <span style={{ color: "#C8A96E" }}>
-                Construís la empresa una vez, bien. Después la automatizás.</span>
+                Jarvis can only automate what already exists as a documented process.
+                Every template, every quoting workflow, every legal clause you define today
+                is a module Jarvis will run tomorrow. <span style={{ color: "#C8A96E" }}>
+                Build the company once, properly. Then automate it.</span>
               </div>
             </div>
           </div>
@@ -415,7 +415,7 @@ function ProgressBar({ items, color }) {
           background: color, transition: "width 0.4s ease",
         }} />
       </div>
-      <div style={{ fontSize: "10px", color: "#555" }}>{pct}% completado</div>
+      <div style={{ fontSize: "10px", color: "#555" }}>{pct}% complete</div>
     </div>
   );
 }
